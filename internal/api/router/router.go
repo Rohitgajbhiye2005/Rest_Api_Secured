@@ -1,0 +1,21 @@
+package router
+
+import (
+	"net/http"
+	"restapi/internal/api/handlers"
+)
+
+func Router() *http.ServeMux {
+
+	mux := http.NewServeMux()
+
+	mux.HandleFunc("/", handlers.RootHandler)
+
+	mux.HandleFunc("/teachers/", handlers.TeachersHandler)
+
+	mux.HandleFunc("/students/", handlers.StudentHandler)
+
+	mux.HandleFunc("/exces/", handlers.ExcesHandler)
+
+	return mux
+}
